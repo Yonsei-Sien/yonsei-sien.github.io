@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gyumin Kim | Theoretical & Computational Chemistry</title>
+  <meta name="description" content="Academic CV of Gyumin Kim, Integrated M.S./Ph.D. student in the Department of Chemistry at Yonsei University (TCCL)." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #fcfcfd;
+      --surface: #ffffff;
+      --text: #18181b;
+      --muted: #52525b;
+      --border: #e4e4e7;
+      --accent: #003876; /* Yonsei Navy */
+      --accent-soft: #eef4fb;
+      --tag-bg: #f4f4f5;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f1115;
+      --surface: #161920;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --border: #27272a;
+      --accent: #60a5fa;
+      --accent-soft: rgba(96, 165, 250, 0.12);
+      --tag-bg: #20242d;
+      --shadow: 0 4px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: opacity 0.2s ease;
+    }
+
+    a:hover {
+      opacity: 0.78;
+      text-decoration: underline;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(12px);
+      background-color: color-mix(in srgb, var(--bg) 85%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-family: 'Newsreader', serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--text);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .brand:hover {
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      font-size: 0.9rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .theme-btn {
+      background: var(--tag-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.32rem 0.62rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: transform 0.15s ease;
+    }
+
+    .theme-btn:hover {
+      transform: scale(1.04);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem 5rem;
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 175px;
+      gap: 2.5rem;
+      align-items: center;
+      margin-bottom: 3.8rem;
+    }
+
+    .hero h1 {
+      font-family: 'Newsreader', serif;
+      font-size: 2.6rem;
+      font-weight: 600;
+      line-height: 1.15;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      font-size: 1.02rem;
+      color: var(--muted);
+      margin-bottom: 1.1rem;
+    }
+
+    .bio {
+      font-size: 0.97rem;
+      margin-bottom: 1.4rem;
+      color: var(--text);
+    }
+
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .pill-link {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.42rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      box-shadow: var(--shadow);
+    }
+
+    .pill-link:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      text-decoration: none;
+      opacity: 1;
+    }
+
+    .avatar-wrap {
+      display: flex;
+      justify-content: center;
+    }
+
+    .avatar {
+      width: 168px;
+      height: 168px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--surface);
+      box-shadow: var(--shadow), 0 0 0 1px var(--border);
+      background: var(--accent-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Newsreader', serif;
+      font-size: 2.4rem;
+      color: var(--accent);
+      user-select: none;
+    }
+
+    /* Sections */
+    section {
+      margin-bottom: 3.6rem;
+      scroll-margin-top: 5.5rem;
+    }
+
+    h2 {
+      font-family: 'Newsreader', serif;
+      font-size: 1.6rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+      letter-spacing: -0.01em;
+    }
+
+    /* Research Interests */
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .tag {
+      background: var(--surface);
+      color: var(--text);
+      padding: 0.42rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    /* Publications */
+    .pub-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .pub-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem 1.4rem;
+      box-shadow: var(--shadow);
+    }
+
+    .pub-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .pub-title {
+      font-weight: 600;
+      font-size: 1.02rem;
+      line-height: 1.45;
+      color: var(--text);
+    }
+
+    .pub-year {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.16rem 0.55rem;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .pub-authors {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .pub-authors strong,
+    .timeline-sub strong {
+      color: var(--text);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .pub-venue {
+      font-size: 0.91rem;
+      color: var(--muted);
+      margin-bottom: 0.65rem;
+    }
+
+    .pub-venue em {
+      font-style: italic;
+      color: var(--text);
+    }
+
+    .pub-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .mini-btn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      padding: 0.22rem 0.6rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      background: var(--bg);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .mini-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .bibtex-wrap {
+      display: none;
+      margin-top: 0.75rem;
+      position: relative;
+    }
+
+    .bibtex-wrap.open {
+      display: block;
+    }
+
+    .bibtex-box {
+      padding: 0.85rem 1rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      overflow-x: auto;
+      color: var(--muted);
+    }
+
+    .copy-bib-btn {
+      position: absolute;
+      top: 0.5rem;
+      right: 0.5rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .copy-bib-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .footnote {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 0.75rem;
+    }
+
+    /* Timeline (Presentations, Experience, Education) */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 155px 1fr;
+      gap: 1.25rem;
+      padding-bottom: 1.1rem;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .timeline-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .timeline-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.83rem;
+      color: var(--muted);
+      padding-top: 0.15rem;
+    }
+
+    .timeline-title {
+      font-weight: 600;
+      font-size: 0.97rem;
+      line-height: 1.45;
+      margin-bottom: 0.22rem;
+    }
+
+    .timeline-sub {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .badge {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      padding: 0.12rem 0.45rem;
+      border-radius: 4px;
+      margin-right: 0.4rem;
+      background: var(--accent-soft);
+      color: var(--accent);
+      vertical-align: middle;
+    }
+
+    .badge-award {
+      background: rgba(234, 179, 8, 0.15);
+      color: #b45309;
+    }
+
+    [data-theme="dark"] .badge-award {
+      color: #fbbf24;
+    }
+
+    /* Membership List */
+    .simple-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .simple-list li {
+      font-size: 0.95rem;
+      padding-left: 1.1rem;
+      position: relative;
+    }
+
+    .simple-list li::before {
+      content: "•";
+      color: var(--accent);
+      font-weight: 700;
+      position: absolute;
+      left: 0;
+    }
+
+    .status-msg {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* Footer */
+    footer {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 3rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    @media (max-width: 720px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+      .avatar-wrap {
+        order: -1;
+        justify-content: flex-start;
+      }
+      .avatar {
+        width: 118px;
+        height: 118px;
+        font-size: 1.8rem;
+      }
+      .nav-links {
+        gap: 0.8rem;
+        font-size: 0.84rem;
+      }
+      .timeline-item {
+        grid-template-columns: 1fr;
+        gap: 0.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand" id="nav-brand">Gyumin Kim</a>
+      <nav class="nav-links">
+        <a href="#publications">Publications</a>
+        <a href="#presentations">Presentations</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#awards">Awards</a>
+        <button class="theme-btn" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero (loaded from data/profile.json) -->
+    <section class="hero" id="hero-section">
+      <div>
+        <h1 id="profile-name">Loading...</h1>
+        <p class="subtitle" id="profile-subtitle"></p>
+        <p class="bio" id="profile-bio"></p>
+        <div class="social-links" id="profile-links"></div>
+      </div>
+      <div class="avatar-wrap" id="profile-avatar"></div>
+    </section>
+
+    <!-- Research Interests (loaded from data/profile.json) -->
+    <section id="research">
+      <h2>Research Interests</h2>
+      <div class="tags" id="research-tags">
+        <p class="status-msg">Loading...</p>
+      </div>
+    </section>
+
+    <!-- Publications (loaded from data/ref.bib) -->
+    <section id="publications">
+      <h2>Publications</h2>
+      <div class="pub-list" id="pub-list">
+        <p class="status-msg">Loading publications...</p>
+      </div>
+      <p class="footnote">* Corresponding author</p>
+    </section>
+
+    <!-- Conference Presentations (loaded from data/presentations.json) -->
+    <section id="presentations">
+      <h2>Conference Presentations</h2>
+      <div class="timeline" id="pres-list">
+        <p class="status-msg">Loading presentations...</p>
+      </div>
+    </section>
+
+    <!-- Research Experience (loaded from data/experience.json) -->
+    <section id="experience">
+      <h2>Research Experience</h2>
+      <div class="timeline" id="exp-list">
+        <p class="status-msg">Loading experience...</p>
+      </div>
+    </section>
+
+    <!-- Education (loaded from data/education.json) -->
+    <section id="education">
+      <h2>Education</h2>
+      <div class="timeline" id="edu-list">
+        <p class="status-msg">Loading education...</p>
+      </div>
+    </section>
+
+    <!-- Awards and Honors (loaded from data/awards.json) -->
+    <section id="awards">
+      <h2>Awards and Honors</h2>
+      <div class="timeline" id="awards-list">
+        <p class="status-msg">Loading awards...</p>
+      </div>
+    </section>
+
+    <!-- Professional Membership (loaded from data/profile.json) -->
+    <section id="membership">
+      <h2>Professional Membership</h2>
+      <ul class="simple-list" id="membership-list">
+        <li class="status-msg">Loading...</li>
+      </ul>
+    </section>
+
+    <!-- Contact (loaded from data/profile.json) -->
+    <section id="contact">
+      <h2>Contact</h2>
+      <p id="contact-info" style="font-size: 0.94rem; color: var(--muted);">Loading...</p>
+    </section>
+  </main>
+
+  <footer>
+    <span>© <span id="year"></span> <span id="footer-name">Gyumin Kim</span>.</span>
+    <span id="last-updated"></span>
+  </footer>
+
+  <script>
+    // 연도 자동 표시
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // 다크모드 토글
+    const toggleBtn = document.getElementById('themeToggle');
+    const root = document.documentElement;
+    const savedTheme = localStorage.getItem('theme');
+
+    if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      root.setAttribute('data-theme', 'dark');
+      toggleBtn.textContent = '☀️';
+    }
+
+    toggleBtn.addEventListener('click', () => {
+      const isDark = root.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        root.removeAttribute('data-theme');
+        localStorage.setItem('theme', 'light');
+        toggleBtn.textContent = '🌙';
+      } else {
+        root.setAttribute('data-theme', 'dark');
+        localStorage.setItem('theme', 'dark');
+        toggleBtn.textContent = '☀️';
+      }
+    });
+
+    // --- 공통 유틸 ---
+    function escapeHtml(str = '') {
+      return String(str)
+        .replace(/&/g, '&')
+        .replace(/</g, '<')
+        .replace(/>/g, '>')
+        .replace(/"/g, '"');
+    }
+
+    function highlightSelf(name) {
+      const clean = name.replace(/[*†]/g, '').trim();
+      const safe = escapeHtml(name);
+      if (/^(G\.(\s*M\.)?\s*Kim|Gyumin\s+Kim)$/i.test(clean)) {
+        return `<strong>${safe}</strong>`;
+      }
+      return safe;
+    }
+
+    function joinAuthors(list) {
+      if (!list.length) return '';
+      if (list.length === 1) return list[0];
+      if (list.length === 2) return `${list[0]} and ${list[1]}`;
+      return `${list.slice(0, -1).join(', ')}, and ${list[list.length - 1]}`;
+    }
+
+    // --- 1. data/profile.json 로드 ---
+    async function loadProfile() {
+      try {
+        const res = await fetch('./data/profile.json');
+        if (!res.ok) throw new Error('profile.json not found');
+        const p = await res.json();
+
+        document.getElementById('nav-brand').textContent = p.name;
+        document.getElementById('profile-name').textContent = p.name;
+        document.getElementById('footer-name').textContent = p.name;
+
+        const labHtml = p.labUrl
+          ? `<a href="${escapeHtml(p.labUrl)}" target="_blank" rel="noopener">${escapeHtml(p.labName)}</a>`
+          : escapeHtml(p.labName || '');
+        document.getElementById('profile-subtitle').innerHTML = `${escapeHtml(p.role)}<br />${labHtml}`;
+        document.getElementById('profile-bio').textContent = p.bio || '';
+
+        document.getElementById('profile-links').innerHTML = (p.links || []).map(link => {
+          const isExternal = !link.url.startsWith('mailto:');
+          const targetAttr = isExternal ? ' target="_blank" rel="noopener"' : '';
+          return `<a class="pill-link" href="${escapeHtml(link.url)}"${targetAttr}>${escapeHtml(link.label)}</a>`;
+        }).join('');
+
+        const avatarWrap = document.getElementById('profile-avatar');
+        if (p.avatarImage) {
+          avatarWrap.innerHTML = `<img src="${escapeHtml(p.avatarImage)}" alt="${escapeHtml(p.name)}" class="avatar" />`;
+        } else {
+          avatarWrap.innerHTML = `<div class="avatar">${escapeHtml(p.avatarInitials || 'GK')}</div>`;
+        }
+
+        document.getElementById('research-tags').innerHTML = (p.researchInterests || [])
+          .map(tag => `<span class="tag">${escapeHtml(tag)}</span>`)
+          .join('');
+
+        document.getElementById('membership-list').innerHTML = (p.memberships || [])
+          .map(item => `<li>${escapeHtml(item)}</li>`)
+          .join('');
+
+        if (p.contact) {
+          const lines = (p.contact.lines || []).map(escapeHtml).join('<br />');
+          const email = p.contact.email
+            ? `<br />Email: <a href="mailto:${escapeHtml(p.contact.email)}">${escapeHtml(p.contact.email)}</a>`
+            : '';
+          document.getElementById('contact-info').innerHTML = `${lines}${email}`;
+        }
+
+        if (p.lastUpdated) {
+          document.getElementById('last-updated').textContent = `Last updated: ${p.lastUpdated}`;
+        }
+      } catch (err) {
+        document.getElementById('profile-name').textContent = 'Gyumin Kim';
+        document.getElementById('profile-bio').textContent = 'Could not load data/profile.json.';
+      }
+    }
+
+    // --- 2. data/ref.bib 파서 & 로드 ---
+    function parseBibTeX(bibtex) {
+      const entries = [];
+      const entryRegex = /@(\w+)\s*\{\s*([^,\s]+)\s*,/g;
+      const starts = [];
+      let match;
+
+      while ((match = entryRegex.exec(bibtex)) !== null) {
+        starts.push({
+          type: match[1].toLowerCase(),
+          key: match[2],
+          startIndex: match.index,
+          bodyStart: entryRegex.lastIndex
+        });
+      }
+
+      for (const start of starts) {
+        let depth = 1;
+        let pos = start.bodyStart;
+        while (pos < bibtex.length && depth > 0) {
+          if (bibtex[pos] === '{') depth++;
+          else if (bibtex[pos] === '}') depth--;
+          pos++;
+        }
+        const raw = bibtex.slice(start.startIndex, pos).trim();
+        const body = bibtex.slice(start.bodyStart, pos - 1);
+        entries.push({
+          type: start.type,
+          key: start.key,
+          fields: parseBibFields(body),
+          raw
+        });
+      }
+      return entries;
+    }
+
+    function parseBibFields(body) {
+      const fields = {};
+      let i = 0;
+      const len = body.length;
+
+      while (i < len) {
+        while (i < len && /[\s,]/.test(body[i])) i++;
+        if (i >= len) break;
+
+        const nameStart = i;
+        while (i < len && /[a-zA-Z0-9_-]/.test(body[i])) i++;
+        const name = body.slice(nameStart, i).toLowerCase();
+        if (!name) { i++; continue; }
+
+        while (i < len && /[\s=]/.test(body[i])) i++;
+        if (i >= len) break;
+
+        let value = '';
+        if (body[i] === '{') {
+          let depth = 1;
+          i++;
+          const valStart = i;
+          while (i < len && depth > 0) {
+            if (body[i] === '{') depth++;
+            else if (body[i] === '}') depth--;
+            if (depth > 0) i++;
+          }
+          value = body.slice(valStart, i);
+          i++;
+        } else if (body[i] === '"') {
+          i++;
+          const valStart = i;
+          while (i < len && !(body[i] === '"' && body[i - 1] !== '\\')) i++;
+          value = body.slice(valStart, i);
+          i++;
+        } else {
+          const valStart = i;
+          while (i < len && body[i] !== ',' && body[i] !== '\n') i++;
+          value = body.slice(valStart, i).trim();
+        }
+
+        fields[name] = value.replace(/[{}]/g, '').replace(/\s+/g, ' ').trim();
+      }
+      return fields;
+    }
+
+    function formatBibAuthors(authorStr) {
+      if (!authorStr) return '';
+      const formatted = authorStr.split(/\s+and\s+/i).map(raw => {
+        let name = raw.trim();
+        if (name.includes(',')) {
+          const [last, first] = name.split(',').map(s => s.trim());
+          name = `${first} ${last}`;
+        }
+        return highlightSelf(name);
+      });
+      return joinAuthors(formatted);
+    }
+
+    async function loadPublications() {
+      const container = document.getElementById('pub-list');
+      try {
+        const res = await fetch('./data/ref.bib');
+        if (!res.ok) throw new Error('ref.bib not found');
+        const text = await res.text();
+        const entries = parseBibTeX(text);
+
+        entries.sort((a, b) => (parseInt(b.fields.year) || 0) - (parseInt(a.fields.year) || 0));
+
+        container.innerHTML = entries.map((entry, idx) => {
+          const f = entry.fields;
+          const venueParts = [];
+          if (f.journal) venueParts.push(`<em>${escapeHtml(f.journal)}</em>`);
+          else if (f.booktitle) venueParts.push(`<em>${escapeHtml(f.booktitle)}</em>`);
+          if (f.volume) venueParts.push(`<strong>${escapeHtml(f.volume)}</strong>`);
+          if (f.pages) venueParts.push(escapeHtml(f.pages.replace('--', '–')));
+
+          let venue = venueParts.join(', ');
+          if (f.note) venue += venue ? ` (${escapeHtml(f.note)})` : escapeHtml(f.note);
+          else if (f.year && venue) venue += ` (${escapeHtml(f.year)})`;
+
+          const links = [];
+          if (f.doi) {
+            const doiUrl = f.doi.startsWith('http') ? f.doi : `https://doi.org/${f.doi}`;
+            links.push(`<a class="mini-btn" href="${escapeHtml(doiUrl)}" target="_blank" rel="noopener">DOI</a>`);
+          }
+          if (f.eprint) {
+            links.push(`<a class="mini-btn" href="https://arxiv.org/abs/${escapeHtml(f.eprint)}" target="_blank" rel="noopener">arXiv</a>`);
+          }
+          if (f.url) {
+            links.push(`<a class="mini-btn" href="${escapeHtml(f.url)}" target="_blank" rel="noopener">Link</a>`);
+          }
+          links.push(`<button class="mini-btn" type="button" onclick="toggleBib(${idx})">BibTeX</button>`);
+
+          return `
+            <article class="pub-item">
+              <div class="pub-header">
+                <div class="pub-title">${escapeHtml(f.title || 'Untitled')}</div>
+                ${f.year ? `<span class="pub-year">${escapeHtml(f.year)}</span>` : ''}
+              </div>
+              <div class="pub-authors">${formatBibAuthors(f.author)}</div>
+              <div class="pub-venue">${venue}</div>
+              <div class="pub-links">${links.join('')}</div>
+              <div class="bibtex-wrap" id="bib-wrap-${idx}">
+                <button class="copy-bib-btn" type="button" onclick="copyBib(${idx}, this)">Copy</button>
+                <pre class="bibtex-box" id="bib-code-${idx}">${escapeHtml(entry.raw)}</pre>
+              </div>
+            </article>
+          `;
+        }).join('');
+      } catch (err) {
+        container.innerHTML = `<p class="status-msg">Could not load <code>data/ref.bib</code>.</p>`;
+      }
+    }
+
+    window.toggleBib = function(idx) {
+      document.getElementById(`bib-wrap-${idx}`).classList.toggle('open');
+    };
+
+    window.copyBib = async function(idx, btn) {
+      const code = document.getElementById(`bib-code-${idx}`).textContent;
+      try {
+        await navigator.clipboard.writeText(code);
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = 'Copy'; }, 1500);
+      } catch {
+        btn.textContent = 'Failed';
+      }
+    };
+
+    // --- 3. data/presentations.json 로드 ---
+    async function loadPresentations() {
+      const container = document.getElementById('pres-list');
+      try {
+        const res = await fetch('./data/presentations.json');
+        if (!res.ok) throw new Error('presentations.json not found');
+        const items = await res.json();
+
+        items.sort((a, b) => (b.sortDate || '').localeCompare(a.sortDate || ''));
+
+        container.innerHTML = items.map(item => {
+          const authorsHtml = Array.isArray(item.authors)
+            ? joinAuthors(item.authors.map(highlightSelf))
+            : highlightSelf(item.authors || '');
+
+          const metaParts = [authorsHtml, escapeHtml(item.venue), escapeHtml(item.location)].filter(Boolean);
+          const typeBadge = item.type ? `<span class="badge">${escapeHtml(item.type)}</span>` : '';
+          const awardBadge = item.award ? `<span class="badge badge-award">${escapeHtml(item.award)}</span>` : '';
+          const linkHtml = item.link
+            ? ` <a class="mini-btn" style="margin-left:0.4rem;" href="${escapeHtml(item.link)}" target="_blank" rel="noopener">Slides/Poster</a>`
+            : '';
+
+          return `
+            <div class="timeline-item">
+              <div class="timeline-date">${escapeHtml(item.date || '')}</div>
+              <div>
+                <div class="timeline-title">${typeBadge}${awardBadge}${escapeHtml(item.title || '')}</div>
+                <div class="timeline-sub">${metaParts.join(' · ')}${linkHtml}</div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      } catch (err) {
+        container.innerHTML = `<p class="status-msg">Could not load <code>data/presentations.json</code>.</p>`;
+      }
+    }
+
+    // --- 4. 공통 타임라인 로더 (experience, education, awards) ---
+    async function loadTimeline(filePath, containerId, sectionId) {
+      const container = document.getElementById(containerId);
+      try {
+        const res = await fetch(filePath);
+        if (!res.ok) throw new Error(`${filePath} not found`);
+        const items = await res.json();
+
+        // 데이터가 비어 있으면 섹션과 상단 메뉴 숨김
+        if (!items.length && sectionId) {
+          const sec = document.getElementById(sectionId);
+          if (sec) sec.style.display = 'none';
+          const navLink = document.querySelector(`nav a[href="#${sectionId}"]`);
+          if (navLink) navLink.style.display = 'none';
+          return;
+        }
+
+        container.innerHTML = items.map(item => `
+          <div class="timeline-item">
+            <div class="timeline-date">${escapeHtml(item.date || '')}</div>
+            <div>
+              <div class="timeline-title">${escapeHtml(item.title || '')}</div>
+              <div class="timeline-sub">${(item.details || []).map(escapeHtml).join('<br />')}</div>
+            </div>
+          </div>
+        `).join('');
+      } catch (err) {
+        container.innerHTML = `<p class="status-msg">Could not load <code>${escapeHtml(filePath)}</code>.</p>`;
+      }
+    }
+
+    // 전체 섹션 병렬 로드
+    loadProfile();
+    loadPublications();
+    loadPresentations();
+    loadTimeline('./data/experience.json', 'exp-list', 'experience');
+    loadTimeline('./data/education.json', 'edu-list', 'education');
+    loadTimeline('./data/awards.json', 'awards-list', 'awards');
+  </script>
+</body>
+</html>

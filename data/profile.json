@@ -1,0 +1,33 @@
+{
+  "name": "Gyumin Kim",
+  "avatarInitials": "GK",
+  "avatarImage": "",
+  "role": "Integrated M.S./Ph.D. Student · Department of Chemistry, Yonsei University",
+  "labName": "Theoretical & Computational Chemistry Laboratory (TCCL)",
+  "labUrl": "https://tccl.yonsei.ac.kr/",
+  "bio": "Graduate researcher in the Eunji Sim Research Group at Yonsei University (Combined B.S./M.S./Ph.D. Track), with undergraduate degrees in Chemistry and Physics. My research focuses on quantum computing algorithms for electronic structure and open quantum dynamics, wavefunction theory, and density-corrected DFT.",
+  "links": [
+    { "label": "Email", "url": "mailto:gmkim@yonsei.ac.kr" },
+    { "label": "CV (PDF)", "url": "./CV_GKim.pdf" },
+    { "label": "GitHub", "url": "https://github.com/Yonsei-Sien" },
+    { "label": "Google Scholar", "url": "https://scholar.google.com/citations?hl=ko&user=Cbj2b40AAAAJ" }
+  ],
+  "researchInterests": [
+    "Quantum Computing for Electronic Structure",
+    "Open Quantum Dynamics",
+    "Wavefunction Theory",
+    "Density-Corrected DFT (DC-DFT)"
+  ],
+  "memberships": [
+    "Student Member, Korean Chemical Society (KCS)",
+    "Student Member, Quantum Information Society of Korea (QiSK)"
+  ],
+  "contact": {
+    "lines": [
+      "Department of Chemistry, Yonsei University",
+      "50 Yonsei-ro, Seodaemun-gu, Seoul 03722, Republic of Korea"
+    ],
+    "email": "gmkim@yonsei.ac.kr"
+  },
+  "lastUpdated": "Dec 2026"
+}
