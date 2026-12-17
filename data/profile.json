@@ -1,7 +1,7 @@
 {
   "name": "Gyumin Kim",
   "avatarInitials": "GK",
-  "avatarImage": "",
+  "avatarImage": "./data/profile.png",
   "role": "Integrated M.S./Ph.D. Student · Department of Chemistry, Yonsei University",
   "labName": "Theoretical & Computational Chemistry Laboratory (TCCL)",
   "labUrl": "https://tccl.yonsei.ac.kr/",
