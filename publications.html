@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Publications | Gyumin Kim</title>
+  <link rel="icon" type="image/png" href="./data/favicon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #fcfcfd; --surface: #ffffff; --text: #18181b; --muted: #52525b;
+      --border: #e4e4e7; --accent: #003876; --accent-soft: #eef4fb;
+      --tag-bg: #f4f4f5; --shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    }
+    [data-theme="dark"] {
+      --bg: #0f1115; --surface: #161920; --text: #f4f4f5; --muted: #a1a1aa;
+      --border: #27272a; --accent: #60a5fa; --accent-soft: rgba(96, 165, 250, 0.12);
+      --tag-bg: #20242d; --shadow: 0 4px 24px rgba(0, 0, 0, 0.25);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg); color: var(--text); line-height: 1.7;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { opacity: 0.78; text-decoration: underline; }
+
+    header {
+      position: sticky; top: 0; z-index: 100; backdrop-filter: blur(12px);
+      background-color: color-mix(in srgb, var(--bg) 85%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-container {
+      max-width: 880px; margin: 0 auto; padding: 0.9rem 1.5rem;
+      display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    }
+    .brand { font-family: 'Newsreader', serif; font-size: 1.25rem; font-weight: 600; color: var(--text); }
+    .brand:hover { text-decoration: none; }
+    .nav-links { display: flex; align-items: center; gap: 1.25rem; font-size: 0.9rem; }
+    .nav-links a { color: var(--muted); font-weight: 500; }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); text-decoration: none; }
+    .theme-btn {
+      background: var(--tag-bg); border: 1px solid var(--border); color: var(--text);
+      padding: 0.32rem 0.62rem; border-radius: 999px; cursor: pointer; font-size: 0.85rem;
+    }
+
+    main { max-width: 880px; margin: 0 auto; padding: 3rem 1.5rem 5rem; }
+    .back-link { display: inline-block; font-size: 0.88rem; color: var(--muted); margin-bottom: 1rem; }
+    .back-link:hover { color: var(--accent); text-decoration: none; }
+    h1 {
+      font-family: 'Newsreader', serif; font-size: 2.2rem; font-weight: 600;
+      margin-bottom: 1.2rem; letter-spacing: -0.02em;
+    }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.8rem; }
+    .filter-btn {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.8rem;
+      padding: 0.35rem 0.8rem; border-radius: 999px; cursor: pointer;
+      border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+    }
+    .filter-btn.active {
+      background: var(--accent); color: #ffffff; border-color: var(--accent);
+    }
+
+    .pub-list { display: flex; flex-direction: column; gap: 1.2rem; }
+    .pub-item {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.25rem 1.4rem; box-shadow: var(--shadow);
+    }
+    .pub-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 0.4rem; }
+    .pub-title { font-weight: 600; font-size: 1.02rem; line-height: 1.45; }
+    .pub-year {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.8rem;
+      color: var(--accent); background: var(--accent-soft);
+      padding: 0.16rem 0.55rem; border-radius: 6px; flex-shrink: 0;
+    }
+    .pub-authors { font-size: 0.92rem; color: var(--muted); margin-bottom: 0.25rem; }
+    .pub-authors strong { color: var(--text); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+    .pub-venue { font-size: 0.91rem; color: var(--muted); margin-bottom: 0.65rem; }
+    .pub-venue em { font-style: italic; color: var(--text); }
+    .pub-links { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .mini-btn {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.76rem;
+      padding: 0.22rem 0.6rem; border-radius: 6px; border: 1px solid var(--border);
+      color: var(--muted); background: var(--bg); cursor: pointer; display: inline-flex; align-items: center;
+    }
+    .mini-btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+
+    .bibtex-wrap { display: none; margin-top: 0.75rem; position: relative; }
+    .bibtex-wrap.open { display: block; }
+    .bibtex-box {
+      padding: 0.85rem 1rem; background: var(--bg); border: 1px solid var(--border);
+      border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: 0.76rem;
+      line-height: 1.5; white-space: pre-wrap; overflow-x: auto; color: var(--muted);
+    }
+    .copy-bib-btn {
+      position: absolute; top: 0.5rem; right: 0.5rem; font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem; padding: 0.2rem 0.5rem; border-radius: 5px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--muted); cursor: pointer;
+    }
+    .copy-bib-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .footnote { font-size: 0.82rem; color: var(--muted); margin-top: 1rem; }
+
+    footer {
+      max-width: 880px; margin: 0 auto; padding: 2rem 1.5rem 3rem;
+      border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <a href="./index.html" class="brand">Gyumin Kim</a>
+      <nav class="nav-links">
+        <a href="./index.html">Home</a>
+        <a href="./publications.html" class="active">Publications</a>
+        <a href="./presentations.html">Presentations</a>
+        <button class="theme-btn" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <a class="back-link" href="./index.html">← Back to CV</a>
+    <h1>All Publications</h1>
+    <div class="filters" id="pub-filters"></div>
+    <div class="pub-list" id="pub-list">
+      <p style="color: var(--muted); font-size: 0.92rem;">Loading publications...</p>
+    </div>
+    <p class="footnote">* Corresponding author</p>
+  </main>
+
+  <footer>
+    <span>© <span id="year"></span> Gyumin Kim.</span>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const toggleBtn = document.getElementById('themeToggle');
+    const root = document.documentElement;
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      root.setAttribute('data-theme', 'dark');
+      toggleBtn.textContent = '☀️';
+    }
+    toggleBtn.addEventListener('click', () => {
+      const isDark = root.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        root.removeAttribute('data-theme'); localStorage.setItem('theme', 'light'); toggleBtn.textContent = '🌙';
+      } else {
+        root.setAttribute('data-theme', 'dark'); localStorage.setItem('theme', 'dark'); toggleBtn.textContent = '☀️';
+      }
+    });
+
+    function escapeHtml(str = '') {
+      return String(str).replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>').replace(/"/g, '"');
+    }
+    function isSelf(name) {
+      const clean = name.replace(/[*†]/g, '').trim();
+      return /^(G\.(\s*M\.)?\s*Kim|Gyumin\s+Kim)$/i.test(clean);
+    }
+    function parseAuthorList(authorStr = '') {
+      return authorStr.split(/\s+and\s+/i).map(raw => {
+        let name = raw.trim();
+        if (name.includes(',')) {
+          const [last, first] = name.split(',').map(s => s.trim());
+          name = `${first} ${last}`;
+        }
+        return name;
+      }).filter(Boolean);
+    }
+    function formatBibAuthors(authorStr) {
+      const list = parseAuthorList(authorStr).map(name => {
+        const safe = escapeHtml(name);
+        return isSelf(name) ? `<strong>${safe}</strong>` : safe;
+      });
+      if (!list.length) return '';
+      if (list.length === 1) return list[0];
+      if (list.length === 2) return `${list[0]} and ${list[1]}`;
+      return `${list.slice(0, -1).join(', ')}, and ${list[list.length - 1]}`;
+    }
+
+    function parseBibTeX(bibtex) {
+      const entries = [];
+      const entryRegex = /@(\w+)\s*\{\s*([^,\s]+)\s*,/g;
+      const starts = [];
+      let match;
+      while ((match = entryRegex.exec(bibtex)) !== null) {
+        starts.push({ type: match[1].toLowerCase(), key: match[2], startIndex: match.index, bodyStart: entryRegex.lastIndex });
+      }
+      for (const start of starts) {
+        let depth = 1, pos = start.bodyStart;
+        while (pos < bibtex.length && depth > 0) {
+          if (bibtex[pos] === '{') depth++;
+          else if (bibtex[pos] === '}') depth--;
+          pos++;
+        }
+        const raw = bibtex.slice(start.startIndex, pos).trim();
+        const body = bibtex.slice(start.bodyStart, pos - 1);
+        entries.push({ type: start.type, key: start.key, fields: parseBibFields(body), raw });
+      }
+      return entries;
+    }
+
+    function parseBibFields(body) {
+      const fields = {};
+      let i = 0;
+      const len = body.length;
+      while (i < len) {
+        while (i < len && /[\s,]/.test(body[i])) i++;
+        if (i >= len) break;
+        const nameStart = i;
+        while (i < len && /[a-zA-Z0-9_-]/.test(body[i])) i++;
+        const name = body.slice(nameStart, i).toLowerCase();
+        if (!name) { i++; continue; }
+        while (i < len && /[\s=]/.test(body[i])) i++;
+        if (i >= len) break;
+
+        let value = '';
+        if (body[i] === '{') {
+          let depth = 1; i++; const valStart = i;
+          while (i < len && depth > 0) {
+            if (body[i] === '{') depth++; else if (body[i] === '}') depth--;
+            if (depth > 0) i++;
+          }
+          value = body.slice(valStart, i); i++;
+        } else if (body[i] === '"') {
+          i++; const valStart = i;
+          while (i < len && !(body[i] === '"' && body[i - 1] !== '\\')) i++;
+          value = body.slice(valStart, i); i++;
+        } else {
+          const valStart = i;
+          while (i < len && body[i] !== ',' && body[i] !== '\n') i++;
+          value = body.slice(valStart, i).trim();
+        }
+        fields[name] = value.replace(/[{}]/g, '').replace(/\s+/g, ' ').trim();
+      }
+      return fields;
+    }
+
+    let allEntries = [];
+    let currentFilter = 'all';
+
+    function renderList() {
+      const container = document.getElementById('pub-list');
+      const filtered = currentFilter === 'first'
+        ? allEntries.filter(e => {
+            const authors = parseAuthorList(e.fields.author);
+            return authors.length > 0 && isSelf(authors[0]);
+          })
+        : allEntries;
+
+      container.innerHTML = filtered.map((entry, idx) => {
+        const f = entry.fields;
+        const venueParts = [];
+        if (f.journal) venueParts.push(`<em>${escapeHtml(f.journal)}</em>`);
+        else if (f.booktitle) venueParts.push(`<em>${escapeHtml(f.booktitle)}</em>`);
+        if (f.volume) venueParts.push(`<strong>${escapeHtml(f.volume)}</strong>`);
+        if (f.pages) venueParts.push(escapeHtml(f.pages.replace('--', '–')));
+        let venue = venueParts.join(', ');
+        if (f.note) venue += venue ? ` (${escapeHtml(f.note)})` : escapeHtml(f.note);
+        else if (f.year && venue) venue += ` (${escapeHtml(f.year)})`;
+
+        const links = [];
+        if (f.doi) {
+          const doiUrl = f.doi.startsWith('http') ? f.doi : `https://doi.org/${f.doi}`;
+          links.push(`<a class="mini-btn" href="${escapeHtml(doiUrl)}" target="_blank" rel="noopener">DOI</a>`);
+        }
+        if (f.eprint) links.push(`<a class="mini-btn" href="https://arxiv.org/abs/${escapeHtml(f.eprint)}" target="_blank" rel="noopener">arXiv</a>`);
+        if (f.url) links.push(`<a class="mini-btn" href="${escapeHtml(f.url)}" target="_blank" rel="noopener">Link</a>`);
+        links.push(`<button class="mini-btn" type="button" onclick="toggleBib(${idx})">BibTeX</button>`);
+
+        return `
+          <article class="pub-item">
+            <div class="pub-header">
+              <div class="pub-title">${escapeHtml(f.title || 'Untitled')}</div>
+              ${f.year ? `<span class="pub-year">${escapeHtml(f.year)}</span>` : ''}
+            </div>
+            <div class="pub-authors">${formatBibAuthors(f.author)}</div>
+            <div class="pub-venue">${venue}</div>
+            <div class="pub-links">${links.join('')}</div>
+            <div class="bibtex-wrap" id="bib-wrap-${idx}">
+              <button class="copy-bib-btn" type="button" onclick="copyBib(${idx}, this)">Copy</button>
+              <pre class="bibtex-box" id="bib-code-${idx}">${escapeHtml(entry.raw)}</pre>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderFilters() {
+      const firstCount = allEntries.filter(e => {
+        const authors = parseAuthorList(e.fields.author);
+        return authors.length > 0 && isSelf(authors[0]);
+      }).length;
+
+      document.getElementById('pub-filters').innerHTML = `
+        <button class="filter-btn ${currentFilter === 'all' ? 'active' : ''}" onclick="setFilter('all')">All (${allEntries.length})</button>
+        <button class="filter-btn ${currentFilter === 'first' ? 'active' : ''}" onclick="setFilter('first')">First Author (${firstCount})</button>
+      `;
+    }
+
+    window.setFilter = function(f) {
+      currentFilter = f;
+      renderFilters();
+      renderList();
+    };
+    window.toggleBib = function(idx) {
+      document.getElementById(`bib-wrap-${idx}`).classList.toggle('open');
+    };
+    window.copyBib = async function(idx, btn) {
+      const code = document.getElementById(`bib-code-${idx}`).textContent;
+      try {
+        await navigator.clipboard.writeText(code);
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = 'Copy'; }, 1500);
+      } catch { btn.textContent = 'Failed'; }
+    };
+
+    fetch('./data/ref.bib')
+      .then(res => { if (!res.ok) throw new Error(); return res.text(); })
+      .then(text => {
+        allEntries = parseBibTeX(text).sort((a, b) => (parseInt(b.fields.year) || 0) - (parseInt(a.fields.year) || 0));
+        renderFilters();
+        renderList();
+      })
+      .catch(() => {
+        document.getElementById('pub-list').innerHTML = `<p style="color:var(--muted)">Could not load <code>data/ref.bib</code>.</p>`;
+      });
+  </script>
+</body>
+</html>

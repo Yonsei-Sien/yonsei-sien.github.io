@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Presentations | Gyumin Kim</title>
+  <link rel="icon" type="image/png" href="./data/favicon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #fcfcfd; --surface: #ffffff; --text: #18181b; --muted: #52525b;
+      --border: #e4e4e7; --accent: #003876; --accent-soft: #eef4fb;
+      --tag-bg: #f4f4f5; --shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    }
+    [data-theme="dark"] {
+      --bg: #0f1115; --surface: #161920; --text: #f4f4f5; --muted: #a1a1aa;
+      --border: #27272a; --accent: #60a5fa; --accent-soft: rgba(96, 165, 250, 0.12);
+      --tag-bg: #20242d; --shadow: 0 4px 24px rgba(0, 0, 0, 0.25);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg); color: var(--text); line-height: 1.7;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { opacity: 0.78; text-decoration: underline; }
+
+    header {
+      position: sticky; top: 0; z-index: 100; backdrop-filter: blur(12px);
+      background-color: color-mix(in srgb, var(--bg) 85%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-container {
+      max-width: 880px; margin: 0 auto; padding: 0.9rem 1.5rem;
+      display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    }
+    .brand { font-family: 'Newsreader', serif; font-size: 1.25rem; font-weight: 600; color: var(--text); }
+    .brand:hover { text-decoration: none; }
+    .nav-links { display: flex; align-items: center; gap: 1.25rem; font-size: 0.9rem; }
+    .nav-links a { color: var(--muted); font-weight: 500; }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); text-decoration: none; }
+    .theme-btn {
+      background: var(--tag-bg); border: 1px solid var(--border); color: var(--text);
+      padding: 0.32rem 0.62rem; border-radius: 999px; cursor: pointer; font-size: 0.85rem;
+    }
+
+    main { max-width: 880px; margin: 0 auto; padding: 3rem 1.5rem 5rem; }
+    .back-link { display: inline-block; font-size: 0.88rem; color: var(--muted); margin-bottom: 1rem; }
+    .back-link:hover { color: var(--accent); text-decoration: none; }
+    h1 {
+      font-family: 'Newsreader', serif; font-size: 2.2rem; font-weight: 600;
+      margin-bottom: 1.2rem; letter-spacing: -0.02em;
+    }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.8rem; }
+    .filter-btn {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.8rem;
+      padding: 0.35rem 0.8rem; border-radius: 999px; cursor: pointer;
+      border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+    }
+    .filter-btn.active {
+      background: var(--accent); color: #ffffff; border-color: var(--accent);
+    }
+
+    .timeline { display: flex; flex-direction: column; gap: 1.1rem; }
+    .timeline-item {
+      display: grid; grid-template-columns: 155px 1fr; gap: 1.25rem;
+      padding-bottom: 1.1rem; border-bottom: 1px dashed var(--border);
+    }
+    .timeline-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .timeline-date { font-family: 'JetBrains Mono', monospace; font-size: 0.83rem; color: var(--muted); padding-top: 0.15rem; }
+    .timeline-title { font-weight: 600; font-size: 0.97rem; line-height: 1.45; margin-bottom: 0.22rem; }
+    .timeline-sub { font-size: 0.9rem; color: var(--muted); }
+    .timeline-sub strong { color: var(--text); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+    .badge {
+      display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 0.72rem;
+      padding: 0.12rem 0.45rem; border-radius: 4px; margin-right: 0.4rem;
+      background: var(--accent-soft); color: var(--accent); vertical-align: middle;
+    }
+    .badge-award { background: rgba(234, 179, 8, 0.15); color: #b45309; }
+    [data-theme="dark"] .badge-award { color: #fbbf24; }
+    .mini-btn {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.76rem;
+      padding: 0.18rem 0.55rem; border-radius: 6px; border: 1px solid var(--border);
+      color: var(--muted); background: var(--bg); margin-left: 0.4rem;
+    }
+    .mini-btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+
+    footer {
+      max-width: 880px; margin: 0 auto; padding: 2rem 1.5rem 3rem;
+      border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem;
+    }
+    @media (max-width: 720px) {
+      .timeline-item { grid-template-columns: 1fr; gap: 0.25rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <a href="./index.html" class="brand">Gyumin Kim</a>
+      <nav class="nav-links">
+        <a href="./index.html">Home</a>
+        <a href="./publications.html">Publications</a>
+        <a href="./presentations.html" class="active">Presentations</a>
+        <button class="theme-btn" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <a class="back-link" href="./index.html">← Back to CV</a>
+    <h1>All Conference Presentations</h1>
+    <div class="filters" id="pres-filters"></div>
+    <div class="timeline" id="pres-list">
+      <p style="color: var(--muted); font-size: 0.92rem;">Loading presentations...</p>
+    </div>
+  </main>
+
+  <footer>
+    <span>© <span id="year"></span> Gyumin Kim.</span>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const toggleBtn = document.getElementById('themeToggle');
+    const root = document.documentElement;
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      root.setAttribute('data-theme', 'dark');
+      toggleBtn.textContent = '☀️';
+    }
+    toggleBtn.addEventListener('click', () => {
+      const isDark = root.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        root.removeAttribute('data-theme'); localStorage.setItem('theme', 'light'); toggleBtn.textContent = '🌙';
+      } else {
+        root.setAttribute('data-theme', 'dark'); localStorage.setItem('theme', 'dark'); toggleBtn.textContent = '☀️';
+      }
+    });
+
+    function escapeHtml(str = '') {
+      return String(str).replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>').replace(/"/g, '"');
+    }
+    function highlightSelf(name) {
+      const clean = name.replace(/[*†]/g, '').trim();
+      const safe = escapeHtml(name);
+      return /^(G\.(\s*M\.)?\s*Kim|Gyumin\s+Kim)$/i.test(clean) ? `<strong>${safe}</strong>` : safe;
+    }
+    function joinAuthors(list) {
+      if (!list.length) return '';
+      if (list.length === 1) return list[0];
+      if (list.length === 2) return `${list[0]} and ${list[1]}`;
+      return `${list.slice(0, -1).join(', ')}, and ${list[list.length - 1]}`;
+    }
+
+    let allItems = [];
+    let currentType = 'all';
+
+    function renderFilters() {
+      const types = [...new Set(allItems.map(i => i.type).filter(Boolean))];
+      const btns = [
+        `<button class="filter-btn ${currentType === 'all' ? 'active' : ''}" onclick="setType('all')">All (${allItems.length})</button>`,
+        ...types.map(t => {
+          const count = allItems.filter(i => i.type === t).length;
+          return `<button class="filter-btn ${currentType === t ? 'active' : ''}" onclick="setType('${escapeHtml(t)}')">${escapeHtml(t)} (${count})</button>`;
+        })
+      ];
+      document.getElementById('pres-filters').innerHTML = btns.join('');
+    }
+
+    function renderList() {
+      const filtered = currentType === 'all' ? allItems : allItems.filter(i => i.type === currentType);
+      document.getElementById('pres-list').innerHTML = filtered.map(item => {
+        const authorsHtml = Array.isArray(item.authors)
+          ? joinAuthors(item.authors.map(highlightSelf))
+          : highlightSelf(item.authors || '');
+        const metaParts = [authorsHtml, escapeHtml(item.venue), escapeHtml(item.location)].filter(Boolean);
+        const typeBadge = item.type ? `<span class="badge">${escapeHtml(item.type)}</span>` : '';
+        const awardBadge = item.award ? `<span class="badge badge-award">${escapeHtml(item.award)}</span>` : '';
+        const linkHtml = item.link
+          ? `<a class="mini-btn" href="${escapeHtml(item.link)}" target="_blank" rel="noopener">Slides/Poster</a>`
+          : '';
+        return `
+          <div class="timeline-item">
+            <div class="timeline-date">${escapeHtml(item.date || '')}</div>
+            <div>
+              <div class="timeline-title">${typeBadge}${awardBadge}${escapeHtml(item.title || '')}</div>
+              <div class="timeline-sub">${metaParts.join(' · ')}${linkHtml}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.setType = function(t) {
+      currentType = t;
+      renderFilters();
+      renderList();
+    };
+
+    fetch('./data/presentations.json')
+      .then(res => { if (!res.ok) throw new Error(); return res.json(); })
+      .then(items => {
+        allItems = items.sort((a, b) => (b.sortDate || '').localeCompare(a.sortDate || ''));
+        renderFilters();
+        renderList();
+      })
+      .catch(() => {
+        document.getElementById('pres-list').innerHTML = `<p style="color:var(--muted)">Could not load <code>data/presentations.json</code>.</p>`;
+      });
+  </script>
+</body>
+</html>
