@@ -516,6 +516,54 @@
         gap: 0.25rem;
       }
     }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    
+    .section-head h2 {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+    
+    .section-more {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    
+    .section-more:hover {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    
+    .view-all-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 1.2rem;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 500;
+      box-shadow: var(--shadow);
+    }
+    
+    .view-all-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      text-decoration: none;
+      opacity: 1;
+    }
   </style>
 </head>
 <body>
@@ -554,21 +602,29 @@
       </div>
     </section>
 
-    <!-- Publications (loaded from data/ref.bib) -->
+    <!-- Publications -->
     <section id="publications">
-      <h2>Publications</h2>
+      <div class="section-head">
+        <h2>Publications</h2>
+        <a class="section-more" href="./publications.html">All →</a>
+      </div>
       <div class="pub-list" id="pub-list">
         <p class="status-msg">Loading publications...</p>
       </div>
+      <div id="pub-more"></div>
       <p class="footnote">* Corresponding author</p>
     </section>
 
-    <!-- Conference Presentations (loaded from data/presentations.json) -->
+    <!-- Conference Presentations -->
     <section id="presentations">
-      <h2>Conference Presentations</h2>
+      <div class="section-head">
+        <h2>Conference Presentations</h2>
+        <a class="section-more" href="./presentations.html">All →</a>
+      </div>
       <div class="timeline" id="pres-list">
         <p class="status-msg">Loading presentations...</p>
       </div>
+      <div id="pres-more"></div>
     </section>
 
     <!-- Research Experience (loaded from data/experience.json) -->
@@ -888,28 +944,93 @@
       }
     };
 
-    // --- 3. data/presentations.json 로드 ---
+    const MAX_SHOW = 5;
+
+    async function loadPublications() {
+      const container = document.getElementById('pub-list');
+      const moreContainer = document.getElementById('pub-more');
+      try {
+        const res = await fetch('./data/ref.bib');
+        if (!res.ok) throw new Error('ref.bib not found');
+        const text = await res.text();
+        const entries = parseBibTeX(text);
+    
+        entries.sort((a, b) => (parseInt(b.fields.year) || 0) - (parseInt(a.fields.year) || 0));
+        const visible = entries.slice(0, MAX_SHOW);
+    
+        container.innerHTML = visible.map((entry, idx) => {
+          const f = entry.fields;
+          const venueParts = [];
+          if (f.journal) venueParts.push(`<em>${escapeHtml(f.journal)}</em>`);
+          else if (f.booktitle) venueParts.push(`<em>${escapeHtml(f.booktitle)}</em>`);
+          if (f.volume) venueParts.push(`<strong>${escapeHtml(f.volume)}</strong>`);
+          if (f.pages) venueParts.push(escapeHtml(f.pages.replace('--', '–')));
+    
+          let venue = venueParts.join(', ');
+          if (f.note) venue += venue ? ` (${escapeHtml(f.note)})` : escapeHtml(f.note);
+          else if (f.year && venue) venue += ` (${escapeHtml(f.year)})`;
+    
+          const links = [];
+          if (f.doi) {
+            const doiUrl = f.doi.startsWith('http') ? f.doi : `https://doi.org/${f.doi}`;
+            links.push(`<a class="mini-btn" href="${escapeHtml(doiUrl)}" target="_blank" rel="noopener">DOI</a>`);
+          }
+          if (f.eprint) {
+            links.push(`<a class="mini-btn" href="https://arxiv.org/abs/${escapeHtml(f.eprint)}" target="_blank" rel="noopener">arXiv</a>`);
+          }
+          if (f.url) {
+            links.push(`<a class="mini-btn" href="${escapeHtml(f.url)}" target="_blank" rel="noopener">Link</a>`);
+          }
+          links.push(`<button class="mini-btn" type="button" onclick="toggleBib(${idx})">BibTeX</button>`);
+    
+          return `
+            <article class="pub-item">
+              <div class="pub-header">
+                <div class="pub-title">${escapeHtml(f.title || 'Untitled')}</div>
+                ${f.year ? `<span class="pub-year">${escapeHtml(f.year)}</span>` : ''}
+              </div>
+              <div class="pub-authors">${formatBibAuthors(f.author)}</div>
+              <div class="pub-venue">${venue}</div>
+              <div class="pub-links">${links.join('')}</div>
+              <div class="bibtex-wrap" id="bib-wrap-${idx}">
+                <button class="copy-bib-btn" type="button" onclick="copyBib(${idx}, this)">Copy</button>
+                <pre class="bibtex-box" id="bib-code-${idx}">${escapeHtml(entry.raw)}</pre>
+              </div>
+            </article>
+          `;
+        }).join('');
+    
+        if (entries.length > MAX_SHOW && moreContainer) {
+          moreContainer.innerHTML = `<a class="view-all-btn" href="./publications.html">View all ${entries.length} publications →</a>`;
+        }
+      } catch (err) {
+        container.innerHTML = `<p class="status-msg">Could not load <code>data/ref.bib</code>.</p>`;
+      }
+    }
+    
     async function loadPresentations() {
       const container = document.getElementById('pres-list');
+      const moreContainer = document.getElementById('pres-more');
       try {
         const res = await fetch('./data/presentations.json');
         if (!res.ok) throw new Error('presentations.json not found');
         const items = await res.json();
-
+    
         items.sort((a, b) => (b.sortDate || '').localeCompare(a.sortDate || ''));
-
-        container.innerHTML = items.map(item => {
+        const visible = items.slice(0, MAX_SHOW);
+    
+        container.innerHTML = visible.map(item => {
           const authorsHtml = Array.isArray(item.authors)
             ? joinAuthors(item.authors.map(highlightSelf))
             : highlightSelf(item.authors || '');
-
+    
           const metaParts = [authorsHtml, escapeHtml(item.venue), escapeHtml(item.location)].filter(Boolean);
           const typeBadge = item.type ? `<span class="badge">${escapeHtml(item.type)}</span>` : '';
           const awardBadge = item.award ? `<span class="badge badge-award">${escapeHtml(item.award)}</span>` : '';
           const linkHtml = item.link
             ? ` <a class="mini-btn" style="margin-left:0.4rem;" href="${escapeHtml(item.link)}" target="_blank" rel="noopener">Slides/Poster</a>`
             : '';
-
+    
           return `
             <div class="timeline-item">
               <div class="timeline-date">${escapeHtml(item.date || '')}</div>
@@ -920,6 +1041,10 @@
             </div>
           `;
         }).join('');
+    
+        if (items.length > MAX_SHOW && moreContainer) {
+          moreContainer.innerHTML = `<a class="view-all-btn" href="./presentations.html">View all ${items.length} presentations →</a>`;
+        }
       } catch (err) {
         container.innerHTML = `<p class="status-msg">Could not load <code>data/presentations.json</code>.</p>`;
       }
