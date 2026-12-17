@@ -295,7 +295,8 @@
       margin-bottom: 0.25rem;
     }
 
-    .pub-authors strong {
+    .pub-authors strong,
+    .timeline-sub strong {
       color: var(--text);
       font-weight: 600;
       text-decoration: underline;
@@ -327,12 +328,57 @@
       border: 1px solid var(--border);
       color: var(--muted);
       background: var(--bg);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
     }
 
     .mini-btn:hover {
       border-color: var(--accent);
       color: var(--accent);
       text-decoration: none;
+    }
+
+    .bibtex-wrap {
+      display: none;
+      margin-top: 0.75rem;
+      position: relative;
+    }
+
+    .bibtex-wrap.open {
+      display: block;
+    }
+
+    .bibtex-box {
+      padding: 0.85rem 1rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      overflow-x: auto;
+      color: var(--muted);
+    }
+
+    .copy-bib-btn {
+      position: absolute;
+      top: 0.5rem;
+      right: 0.5rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .copy-bib-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
     }
 
     .footnote {
@@ -386,10 +432,19 @@
       font-size: 0.72rem;
       padding: 0.12rem 0.45rem;
       border-radius: 4px;
-      margin-right: 0.45rem;
+      margin-right: 0.4rem;
       background: var(--accent-soft);
       color: var(--accent);
       vertical-align: middle;
+    }
+
+    .badge-award {
+      background: rgba(234, 179, 8, 0.15);
+      color: #b45309;
+    }
+
+    [data-theme="dark"] .badge-award {
+      color: #fbbf24;
     }
 
     /* Membership List */
@@ -412,6 +467,11 @@
       font-weight: 700;
       position: absolute;
       left: 0;
+    }
+
+    .status-msg {
+      color: var(--muted);
+      font-size: 0.92rem;
     }
 
     /* Footer */
@@ -484,9 +544,8 @@
 
         <div class="social-links">
           <a class="pill-link" href="mailto:gmkim@yonsei.ac.kr">Email</a>
-          <!-- 같은 레포지토리에 CV_GKim.pdf를 올려두면 바로 연결됩니다 -->
           <a class="pill-link" href="./CV_GKim.pdf" target="_blank" rel="noopener">CV (PDF)</a>
-          <!-- TODO: 본인 계정이 있다면 링크 교체, 없으면 해당 줄 삭제 -->
+          <!-- TODO: 본인 링크로 교체하거나 필요 없는 항목 삭제 -->
           <a class="pill-link" href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
           <a class="pill-link" href="https://scholar.google.com/" target="_blank" rel="noopener">Google Scholar</a>
         </div>
@@ -510,96 +569,20 @@
       </div>
     </section>
 
-    <!-- Publications -->
+    <!-- Publications (loaded from ref.bib) -->
     <section id="publications">
       <h2>Publications</h2>
-      <div class="pub-list">
-
-        <article class="pub-item">
-          <div class="pub-header">
-            <div class="pub-title">
-              Excitation-Energy Accuracy Does Not Guarantee Observable Fidelity: Rethinking Validation of Excited-State Quantum Algorithms
-            </div>
-            <span class="pub-year">2026</span>
-          </div>
-          <div class="pub-authors">
-            <strong>G. Kim</strong>, Y. Kim, S. Kim, and E. Sim*
-          </div>
-          <div class="pub-venue">
-            <em>npj Quantum Information</em> (Accepted, Nov. 2026)
-          </div>
-          <!-- DOI나 ChemRxiv 링크가 생기면 href="#" 부분만 교체하세요 -->
-          <div class="pub-links">
-            <a class="mini-btn" href="https://tccl.yonsei.ac.kr/research/publications" target="_blank" rel="noopener">TCCL Archive</a>
-          </div>
-        </article>
-
-        <article class="pub-item">
-          <div class="pub-header">
-            <div class="pub-title">
-              Analyzing density-driven errors: Principles and pitfalls
-            </div>
-            <span class="pub-year">2026</span>
-          </div>
-          <div class="pub-authors">
-            S. Kim, D. Lee, <strong>G. Kim</strong>, Y. Kim, M. Sogal, S. Crisostomo, K. Burke*, and E. Sim*
-          </div>
-          <div class="pub-venue">
-            <em>J. Chem. Phys.</em> <strong>164</strong>, 064106 (2026)
-          </div>
-          <div class="pub-links">
-            <a class="mini-btn" href="https://tccl.yonsei.ac.kr/research/publications" target="_blank" rel="noopener">TCCL Archive</a>
-          </div>
-        </article>
-
+      <div class="pub-list" id="pub-list">
+        <p class="status-msg">Loading publications...</p>
       </div>
       <p class="footnote">* Corresponding author</p>
     </section>
 
-    <!-- Conference Presentations -->
+    <!-- Conference Presentations (loaded from presentations.json) -->
     <section id="presentations">
       <h2>Conference Presentations</h2>
-      <div class="timeline">
-
-        <div class="timeline-item">
-          <div class="timeline-date">Jun. 22–24, 2026</div>
-          <div>
-            <div class="timeline-title">
-              <span class="badge">Poster</span>
-              Toward Reliable Evaluation of Excited-State Observables in Quantum Computing
-            </div>
-            <div class="timeline-sub">
-              <strong>G. Kim</strong> and E. Sim · 149th Summer Symposium of the KCS Physical Chemistry Division, Busan, Korea
-            </div>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="timeline-date">Apr. 15, 2026</div>
-          <div>
-            <div class="timeline-title">
-              <span class="badge">Poster</span>
-              Excited State Refinement in Quantum Equation-of-Motion Calculations: Toward Reliable Quantum Computational Spectroscopy
-            </div>
-            <div class="timeline-sub">
-              <strong>G. Kim</strong> and E. Sim · 137th General Meeting of the Korean Chemical Society, Jeju, Korea
-            </div>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="timeline-date">Jun. 30–Jul. 2, 2025</div>
-          <div>
-            <div class="timeline-title">
-              <span class="badge">Poster</span>
-              Analysis of Electron Density from Quantum Computing Algorithms within the DC-DFT Framework
-            </div>
-            <div class="timeline-sub">
-              <strong>G. Kim</strong>, S. Lee, and E. Sim · 146th Summer Symposium of the KCS Physical Chemistry Division, Busan, Korea
-            </div>
-          </div>
-        </div>
-
+      <div class="timeline" id="pres-list">
+        <p class="status-msg">Loading presentations...</p>
       </div>
     </section>
 
@@ -682,8 +665,10 @@
   </footer>
 
   <script>
+    // 연도 자동 표시
     document.getElementById('year').textContent = new Date().getFullYear();
 
+    // 다크모드 토글
     const toggleBtn = document.getElementById('themeToggle');
     const root = document.documentElement;
     const savedTheme = localStorage.getItem('theme');
@@ -705,6 +690,237 @@
         toggleBtn.textContent = '☀️';
       }
     });
+
+    // 공통 유틸: HTML 이스케이프 & 본인 이름 강조
+    function escapeHtml(str = '') {
+      return String(str)
+        .replace(/&/g, '&')
+        .replace(/</g, '<')
+        .replace(/>/g, '>')
+        .replace(/"/g, '"');
+    }
+
+    function highlightSelf(name) {
+      const clean = name.replace(/[*†]/g, '').trim();
+      const safe = escapeHtml(name);
+      if (/^(G\.(\s*M\.)?\s*Kim|Gyumin\s+Kim)$/i.test(clean)) {
+        return `<strong>${safe}</strong>`;
+      }
+      return safe;
+    }
+
+    function joinAuthors(list) {
+      if (!list.length) return '';
+      if (list.length === 1) return list[0];
+      if (list.length === 2) return `${list[0]} and ${list[1]}`;
+      return `${list.slice(0, -1).join(', ')}, and ${list[list.length - 1]}`;
+    }
+
+    // --- 1. ref.bib 파서 & 렌더링 ---
+    function parseBibTeX(bibtex) {
+      const entries = [];
+      const entryRegex = /@(\w+)\s*\{\s*([^,\s]+)\s*,/g;
+      const starts = [];
+      let match;
+
+      while ((match = entryRegex.exec(bibtex)) !== null) {
+        starts.push({
+          type: match[1].toLowerCase(),
+          key: match[2],
+          startIndex: match.index,
+          bodyStart: entryRegex.lastIndex
+        });
+      }
+
+      for (const start of starts) {
+        let depth = 1;
+        let pos = start.bodyStart;
+        while (pos < bibtex.length && depth > 0) {
+          if (bibtex[pos] === '{') depth++;
+          else if (bibtex[pos] === '}') depth--;
+          pos++;
+        }
+        const raw = bibtex.slice(start.startIndex, pos).trim();
+        const body = bibtex.slice(start.bodyStart, pos - 1);
+        entries.push({
+          type: start.type,
+          key: start.key,
+          fields: parseBibFields(body),
+          raw
+        });
+      }
+      return entries;
+    }
+
+    function parseBibFields(body) {
+      const fields = {};
+      let i = 0;
+      const len = body.length;
+
+      while (i < len) {
+        while (i < len && /[\s,]/.test(body[i])) i++;
+        if (i >= len) break;
+
+        const nameStart = i;
+        while (i < len && /[a-zA-Z0-9_-]/.test(body[i])) i++;
+        const name = body.slice(nameStart, i).toLowerCase();
+        if (!name) { i++; continue; }
+
+        while (i < len && /[\s=]/.test(body[i])) i++;
+        if (i >= len) break;
+
+        let value = '';
+        if (body[i] === '{') {
+          let depth = 1;
+          i++;
+          const valStart = i;
+          while (i < len && depth > 0) {
+            if (body[i] === '{') depth++;
+            else if (body[i] === '}') depth--;
+            if (depth > 0) i++;
+          }
+          value = body.slice(valStart, i);
+          i++;
+        } else if (body[i] === '"') {
+          i++;
+          const valStart = i;
+          while (i < len && !(body[i] === '"' && body[i - 1] !== '\\')) i++;
+          value = body.slice(valStart, i);
+          i++;
+        } else {
+          const valStart = i;
+          while (i < len && body[i] !== ',' && body[i] !== '\n') i++;
+          value = body.slice(valStart, i).trim();
+        }
+
+        fields[name] = value.replace(/[{}]/g, '').replace(/\s+/g, ' ').trim();
+      }
+      return fields;
+    }
+
+    function formatBibAuthors(authorStr) {
+      if (!authorStr) return '';
+      const formatted = authorStr.split(/\s+and\s+/i).map(raw => {
+        let name = raw.trim();
+        if (name.includes(',')) {
+          const [last, first] = name.split(',').map(s => s.trim());
+          name = `${first} ${last}`;
+        }
+        return highlightSelf(name);
+      });
+      return joinAuthors(formatted);
+    }
+
+    async function loadPublications() {
+      const container = document.getElementById('pub-list');
+      try {
+        const res = await fetch('./ref.bib');
+        if (!res.ok) throw new Error('ref.bib not found');
+        const text = await res.text();
+        const entries = parseBibTeX(text);
+
+        entries.sort((a, b) => (parseInt(b.fields.year) || 0) - (parseInt(a.fields.year) || 0));
+
+        container.innerHTML = entries.map((entry, idx) => {
+          const f = entry.fields;
+          const venueParts = [];
+          if (f.journal) venueParts.push(`<em>${escapeHtml(f.journal)}</em>`);
+          else if (f.booktitle) venueParts.push(`<em>${escapeHtml(f.booktitle)}</em>`);
+          if (f.volume) venueParts.push(`<strong>${escapeHtml(f.volume)}</strong>`);
+          if (f.pages) venueParts.push(escapeHtml(f.pages.replace('--', '–')));
+
+          let venue = venueParts.join(', ');
+          if (f.note) venue += venue ? ` (${escapeHtml(f.note)})` : escapeHtml(f.note);
+          else if (f.year && venue) venue += ` (${escapeHtml(f.year)})`;
+
+          const links = [];
+          if (f.doi) {
+            const doiUrl = f.doi.startsWith('http') ? f.doi : `https://doi.org/${f.doi}`;
+            links.push(`<a class="mini-btn" href="${escapeHtml(doiUrl)}" target="_blank" rel="noopener">DOI</a>`);
+          }
+          if (f.eprint) {
+            links.push(`<a class="mini-btn" href="https://arxiv.org/abs/${escapeHtml(f.eprint)}" target="_blank" rel="noopener">arXiv</a>`);
+          }
+          if (f.url) {
+            links.push(`<a class="mini-btn" href="${escapeHtml(f.url)}" target="_blank" rel="noopener">Link</a>`);
+          }
+          links.push(`<button class="mini-btn" type="button" onclick="toggleBib(${idx})">BibTeX</button>`);
+
+          return `
+            <article class="pub-item">
+              <div class="pub-header">
+                <div class="pub-title">${escapeHtml(f.title || 'Untitled')}</div>
+                ${f.year ? `<span class="pub-year">${escapeHtml(f.year)}</span>` : ''}
+              </div>
+              <div class="pub-authors">${formatBibAuthors(f.author)}</div>
+              <div class="pub-venue">${venue}</div>
+              <div class="pub-links">${links.join('')}</div>
+              <div class="bibtex-wrap" id="bib-wrap-${idx}">
+                <button class="copy-bib-btn" type="button" onclick="copyBib(${idx}, this)">Copy</button>
+                <pre class="bibtex-box" id="bib-code-${idx}">${escapeHtml(entry.raw)}</pre>
+              </div>
+            </article>
+          `;
+        }).join('');
+      } catch (err) {
+        container.innerHTML = `<p class="status-msg">Could not load <code>ref.bib</code>. (로컬 테스트 시 <code>python3 -m http.server</code>로 열어주세요.)</p>`;
+      }
+    }
+
+    window.toggleBib = function(idx) {
+      document.getElementById(`bib-wrap-${idx}`).classList.toggle('open');
+    };
+
+    window.copyBib = async function(idx, btn) {
+      const code = document.getElementById(`bib-code-${idx}`).textContent;
+      try {
+        await navigator.clipboard.writeText(code);
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = 'Copy'; }, 1500);
+      } catch {
+        btn.textContent = 'Failed';
+      }
+    };
+
+    // --- 2. presentations.json 로드 & 렌더링 ---
+    async function loadPresentations() {
+      const container = document.getElementById('pres-list');
+      try {
+        const res = await fetch('./presentations.json');
+        if (!res.ok) throw new Error('presentations.json not found');
+        const items = await res.json();
+
+        items.sort((a, b) => (b.sortDate || '').localeCompare(a.sortDate || ''));
+
+        container.innerHTML = items.map(item => {
+          const authorsHtml = Array.isArray(item.authors)
+            ? joinAuthors(item.authors.map(highlightSelf))
+            : highlightSelf(item.authors || '');
+
+          const metaParts = [authorsHtml, escapeHtml(item.venue), escapeHtml(item.location)].filter(Boolean);
+          const typeBadge = item.type ? `<span class="badge">${escapeHtml(item.type)}</span>` : '';
+          const awardBadge = item.award ? `<span class="badge badge-award">${escapeHtml(item.award)}</span>` : '';
+          const linkHtml = item.link
+            ? ` <a class="mini-btn" style="margin-left:0.4rem;" href="${escapeHtml(item.link)}" target="_blank" rel="noopener">Slides/Poster</a>`
+            : '';
+
+          return `
+            <div class="timeline-item">
+              <div class="timeline-date">${escapeHtml(item.date || '')}</div>
+              <div>
+                <div class="timeline-title">${typeBadge}${awardBadge}${escapeHtml(item.title || '')}</div>
+                <div class="timeline-sub">${metaParts.join(' · ')}${linkHtml}</div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      } catch (err) {
+        container.innerHTML = `<p class="status-msg">Could not load <code>presentations.json</code>.</p>`;
+      }
+    }
+
+    loadPublications();
+    loadPresentations();
   </script>
 </body>
 </html>
